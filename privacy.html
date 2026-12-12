@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Helixia</title>
+  <style>
+    :root {
+      --bg: #0B0F14;
+      --surface: #131922;
+      --border: #1F2937;
+      --accent: #10B981;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 40px 20px 64px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .back { display: inline-block; color: var(--accent); text-decoration: none; font-size: 14px; margin-bottom: 18px; }
+    h1 { font-size: 34px; font-weight: 800; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    p, li { color: var(--muted); font-size: 15px; }
+    ul { padding-left: 20px; display: grid; gap: 6px; margin-top: 6px; }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="./index.html">&larr; Back to Helixia</a>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 12, 2026 · Contact: <a href="mailto:helixia.support@drnstudios.io">helixia.support@drnstudios.io</a></p>
+
+    <div class="card">
+      <h2>1. Local-First Architecture</h2>
+      <p>Helixia is designed so your personal health information stays on your device. Your profile, daily check-ins, supplement stack, protocol schedules, biomarker lab logs, and computed scores are stored locally in an on-device SQLite database on your iPhone. Helixia does not require an account and does not operate a remote server storing your health records.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Apple Health (HealthKit)</h2>
+      <p>With your explicit permission, Helixia reads selected Apple Health metrics (such as sleep analysis, heart rate variability, resting heart rate, steps, VO2 max, and workout minutes) solely to display your daily scores and biological age estimate inside the app.</p>
+      <ul>
+        <li>Apple Health data is processed locally on your device.</li>
+        <li>Helixia <strong>never</strong> uses Apple Health data for advertising, marketing, user profiling, or data brokering, and never sells or shares HealthKit data with third parties.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Supplement Barcode Lookup (NIH DSLD)</h2>
+      <p>When you use the optional barcode scanner to add a supplement, Helixia sends <strong>only the scanned barcode number (UPC/EAN)</strong> to the U.S. National Institutes of Health (NIH) Dietary Supplement Label Database (DSLD) public API in order to retrieve product name and ingredient information.</p>
+      <ul>
+        <li>No personal identifiers, device IDs, or health data are sent with barcode lookups.</li>
+        <li>Camera access is used solely in real time to detect barcodes; images and video are never stored or uploaded.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Subscriptions &amp; Payments (Apple &amp; RevenueCat)</h2>
+      <p>Helixia Pro subscriptions are processed securely by Apple through the App Store. Helixia uses RevenueCat to validate purchase receipts and manage subscription entitlements. RevenueCat processes transaction metadata and an anonymous app user identifier strictly to verify your Pro access. No health, lab, or supplement data is shared with RevenueCat.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Notifications &amp; Analytics</h2>
+      <ul>
+        <li><strong>Local Notifications:</strong> Habit and protocol reminders are scheduled locally on your device.</li>
+        <li><strong>Zero Third-Party Ad/Usage Tracking:</strong> Helixia does not include third-party advertising SDKs or behavioral analytics trackers.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>6. Your Rights: Export &amp; Deletion</h2>
+      <p>You remain in full control of your local data at all times:</p>
+      <ul>
+        <li><strong>Export:</strong> Export a complete JSON copy of your local records from <em>Settings → Your Data → Export my data (JSON)</em>.</li>
+        <li><strong>Delete:</strong> Permanently erase all profile, health cache, lab, habit, and supplement data from your device via <em>Settings → Your Data → Delete all my data</em>, or by uninstalling the app.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>7. Contact</h2>
+      <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:helixia.support@drnstudios.io">helixia.support@drnstudios.io</a>.</p>
+    </div>
+  </div>
+</body>
+</html>
