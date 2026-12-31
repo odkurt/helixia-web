@@ -97,11 +97,12 @@
       text-align: center;
     }
     .hero-icon {
+      display: block;
       width: 84px;
       height: 84px;
       border-radius: 20px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      margin-bottom: 24px;
+      margin: 0 auto 24px;
     }
     .pill {
       display: inline-flex;
@@ -301,6 +302,41 @@
     }
     .price-card .clean-list li::before { color: var(--gold); }
 
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-q .plus { color: var(--gold); font-size: 18px; font-weight: 600; flex-shrink: 0; }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { display: block; }
+
     /* Support */
     .help-list { padding-left: 18px; display: grid; gap: 10px; margin-top: 14px; }
     .help-list strong { color: var(--text); }
@@ -369,7 +405,7 @@
   <main id="top" class="container">
     <header class="hero">
       <img class="hero-icon" src="./assets/icon.png" alt="Helixia" />
-      <div class="pill"><span class="pill-dot"></span>iOS · In App Store Review</div>
+      <div class="pill"><span class="pill-dot"></span>iOS · Local-First Longevity</div>
       <h1>Your Adaptive <span>Longevity Coach</span>.<br />Private by Design.</h1>
       <p class="hero-sub">
         Sleep, HRV, biological age, bloodwork, and supplement timing unified on your iPhone — without extra rings, cloud accounts, or hidden data harvesting.
@@ -484,6 +520,42 @@
       </div>
     </section>
 
+    <section id="faq">
+      <div class="section-head">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Where is my personal health data stored?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Strictly on your iPhone. Helixia does not require an account, login, or cloud upload for your sleep, HRV, bloodwork, or supplement logs.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Do I need an Apple Watch to use Helixia?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            No. You can start with a quick 20-second morning check-in on your iPhone, and connect Apple Watch or Apple Health anytime later.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>How do I manage or cancel my subscription?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            All billing is handled directly by Apple. Manage or cancel anytime under iPhone <em>Settings → Apple ID → Subscriptions</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="support">
       <div class="card">
         <h2>Support &amp; Quick Help</h2>
@@ -516,5 +588,15 @@
       <p>&copy; 2026 Helixia · DeepWolf Studios</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.faq-q').forEach(function (q) {
+      q.addEventListener('click', function () {
+        const item = q.closest('.faq-item');
+        const open = item.classList.toggle('open');
+        q.setAttribute('aria-expanded', open ? 'true' : 'false');
+        q.querySelector('.plus').textContent = open ? '×' : '+';
+      });
+    });
+  </script>
 </body>
 </html>
