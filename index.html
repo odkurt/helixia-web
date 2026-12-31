@@ -3,120 +3,518 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Helixia — Longevity, Bloodwork &amp; Stack</title>
+  <title>Helixia — Adaptive Longevity Coach for iPhone</title>
+  <meta name="description" content="Sleep, HRV, biological age, bloodwork, and supplement timing unified on your iPhone. No extra wearable needed. 100% on-device privacy — no cloud, no account." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
   <style>
     :root {
-      --bg: #0B0F14;
-      --surface: #131922;
-      --border: #1F2937;
-      --accent: #10B981;
-      --accent-dim: rgba(16, 185, 129, 0.14);
+      --bg: #070B14;
+      --surface: #101622;
+      --surface-alt: #172030;
+      --border: #1F293D;
       --text: #F3F4F6;
       --muted: #9CA3AF;
+      --faint: #64748B;
+      --sage: #6FA382;
+      --sage-dim: rgba(111, 163, 130, 0.16);
+      --gold: #E6C384;
+      --gold-dim: rgba(230, 195, 132, 0.12);
+      --coral: #DF865E;
+      --indigo: #8F9BFF;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 480px at 50% -120px, rgba(111, 163, 130, 0.16), transparent 65%),
+        radial-gradient(700px 420px at 88% 8%, rgba(230, 195, 132, 0.08), transparent 60%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 40px 20px 64px;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    header { margin-bottom: 36px; }
-    .badge {
-      display: inline-block;
-      background: var(--accent-dim);
-      color: var(--accent);
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(31, 41, 61, 0.7);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-studio {
+      color: var(--faint);
+      font-size: 13px;
+      border-left: 1px solid var(--border);
+      padding-left: 16px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .hero-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(230, 195, 132, 0.28);
+      color: var(--gold);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 22px;
     }
-    h1 { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .subtitle { color: var(--muted); font-size: 18px; }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    h1 {
+      font-size: clamp(36px, 5.5vw, 58px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    h1 span {
+      background: linear-gradient(120deg, var(--gold), var(--coral), var(--sage));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(16px, 2.2vw, 19px);
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary {
+      background: var(--sage);
+      color: #07160E;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(230, 195, 132, 0.45); }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .trust-strip span::before {
+      content: "✓ ";
+      color: var(--sage);
+      font-weight: 800;
+    }
+
+    /* Screenshots */
+    .showcase {
+      padding: 24px 0 64px;
+    }
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .screen-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(111, 163, 130, 0.45);
+    }
+    .screen-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+    .section-eyebrow {
+      color: var(--sage);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 16px; }
+
+    /* Pillars */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
+      border-radius: 20px;
+      padding: 26px;
     }
-    h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
-    p, li { color: var(--muted); font-size: 15px; }
-    ul { padding-left: 20px; display: grid; gap: 8px; }
-    strong { color: var(--text); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #06281E;
+    .card h3 {
+      font-size: 18px;
       font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 14px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
+    .card p, .card li { color: var(--muted); font-size: 15px; }
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 16px;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
     }
+    .tag-sage { background: var(--sage-dim); border-color: rgba(111, 163, 130, 0.3); }
+    .tag-gold { background: var(--gold-dim); border-color: rgba(230, 195, 132, 0.3); }
+    .tag-coral { background: rgba(223, 134, 94, 0.14); border-color: rgba(223, 134, 94, 0.3); }
+    .tag-indigo { background: rgba(143, 155, 255, 0.14); border-color: rgba(143, 155, 255, 0.3); }
+
+    /* Pricing */
+    .price-card {
+      border-color: rgba(230, 195, 132, 0.35);
+      background: linear-gradient(180deg, rgba(230, 195, 132, 0.06), var(--surface));
+    }
+    .price-num {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 8px 0 4px;
+    }
+    .price-num small { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .clean-list { list-style: none; display: grid; gap: 9px; margin-top: 14px; }
+    .clean-list li::before {
+      content: "✦ ";
+      color: var(--sage);
+      font-weight: 700;
+    }
+    .price-card .clean-list li::before { color: var(--gold); }
+
+    /* Support */
+    .help-list { padding-left: 18px; display: grid; gap: 10px; margin-top: 14px; }
+    .help-list strong { color: var(--text); }
+    .help-list em { color: var(--text); font-style: normal; }
+    .support-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+    /* Footer */
     footer {
-      margin-top: 40px;
-      padding-top: 20px;
+      margin-top: 56px;
+      padding: 32px 0 56px;
       border-top: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--faint);
       font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .screens {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .screen-card {
+        flex: 0 0 68%;
+        scroll-snap-align: center;
+      }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-studio { display: none; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding-top: 48px; }
+      .nav-links a.hide-sm { display: none; }
+      .screen-card { flex: 0 0 78%; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="badge">Local-First Longevity</span>
-      <h1>Helixia</h1>
-      <p class="subtitle">Longevity, Bloodwork &amp; Bioavailability-Aware Supplement Stack for iPhone.</p>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/icon.png" alt="Helixia app icon" />
+        <span>Helixia</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a href="#support">Support</a>
+        <a class="nav-studio" href="https://odkurt.github.io/">DeepWolf Studios</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <header class="hero">
+      <img class="hero-icon" src="./assets/icon.png" alt="Helixia" />
+      <div class="pill"><span class="pill-dot"></span>iOS · In App Store Review</div>
+      <h1>Your Adaptive <span>Longevity Coach</span>.<br />Private by Design.</h1>
+      <p class="hero-sub">
+        Sleep, HRV, biological age, bloodwork, and supplement timing unified on your iPhone — without extra rings, cloud accounts, or hidden data harvesting.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.instagram.com/helixia.app/" target="_blank" rel="noopener">Follow @helixia.app</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@helixia.app" target="_blank" rel="noopener">TikTok</a>
+        <a class="btn btn-ghost" href="mailto:helixia.support@drnstudios.io">Contact Support</a>
+      </div>
+      <div class="trust-strip">
+        <span>No Extra Wearable Needed</span>
+        <span>Works with Apple Watch &amp; Apple Health</span>
+        <span>100% On-Device Privacy — No Cloud, No Account</span>
+      </div>
     </header>
 
-    <section class="card">
-      <h2>What Helixia Does</h2>
-      <ul>
-        <li><strong>Sleep, Recovery &amp; Activity Scores:</strong> Syncs with Apple Health to turn HRV, resting heart rate, sleep stages, and movement into clear daily guidance.</li>
-        <li><strong>Helixia Age &amp; PhenoAge:</strong> Estimates biological age from wearable trends and optional bloodwork markers, showing your Bio Age Gap.</li>
-        <li><strong>Optimal Lab Ranges:</strong> Compare bloodwork against longevity-optimal targets alongside standard clinical ranges.</li>
-        <li><strong>Smart Supplement Stack:</strong> Scan supplement barcodes via the NIH DSLD database and spot absorption synergies or timing conflicts.</li>
-        <li><strong>100% On-Device Storage:</strong> Your health data stays on your iPhone—no cloud account required.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>Support &amp; Contact</h2>
-      <p>Need help with Apple Health sync, barcode scanning, subscriptions, or data export? Reach us directly:</p>
-      <div class="links">
-        <a class="btn" href="mailto:helixia.support@drnstudios.io">helixia.support@drnstudios.io</a>
-        <a class="btn btn-outline" href="./privacy.html">Privacy Policy</a>
-        <a class="btn btn-outline" href="./terms.html">Terms of Use</a>
+    <section class="showcase" aria-label="App Screenshots">
+      <div class="screens">
+        <div class="screen-card"><img src="./assets/screen-today.jpg" alt="Helixia Today dashboard with sleep, recovery, and activity rings" loading="eager" /></div>
+        <div class="screen-card"><img src="./assets/screen-age.jpg" alt="Helixia biological age and PhenoAge tracking" loading="eager" /></div>
+        <div class="screen-card"><img src="./assets/screen-protocol.jpg" alt="Helixia adaptive protocol and supplement timing" loading="lazy" /></div>
+        <div class="screen-card"><img src="./assets/screen-labs.jpg" alt="Helixia optimal bloodwork ranges and labs" loading="lazy" /></div>
+        <div class="screen-card"><img src="./assets/screen-trends.jpg" alt="Helixia longevity trends and insights" loading="lazy" /></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Quick Help</h2>
-      <ul>
-        <li><strong>Apple Health permissions:</strong> Open iPhone <em>Settings → Health → Data Access &amp; Devices → Helixia</em> to adjust read permissions anytime.</li>
-        <li><strong>Manage or cancel subscription:</strong> Subscriptions are billed through Apple. Manage or cancel anytime in iPhone <em>Settings → Apple ID → Subscriptions</em>.</li>
-        <li><strong>Export or delete your data:</strong> In Helixia, go to <em>Settings → Your Data</em> to export a JSON copy or permanently erase all local data.</li>
-      </ul>
+    <section id="why">
+      <div class="section-head">
+        <div class="section-eyebrow">Why Helixia</div>
+        <h2>Built for signal, not lock-in.</h2>
+        <p>Most longevity platforms require a $350 wearable and upload your bloodwork to their servers. Helixia takes the opposite approach.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-badge tag-coral">✦</div>
+          <h3>No Extra Wearable Needed</h3>
+          <p>Start immediately with a 20-second morning check-in on your iPhone. No ring, no strap, no extra charger required.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-indigo">⌚</div>
+          <h3>Apple Watch &amp; Apple Health</h3>
+          <p>Already wear an Apple Watch? Sync sleep stages, HRV, resting heart rate, VO2 max, and steps directly from Apple Health.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-sage">🔒</div>
+          <h3>100% On-Device Privacy</h3>
+          <p>No login, no cloud account, no external database. Your bloodwork, supplement stack, and daily logs stay strictly inside your iPhone.</p>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      <p>Helixia is provided for personal tracking and educational insight only. It is not medical advice and does not diagnose, treat, cure, or prevent any disease.</p>
-      <p style="margin-top: 8px;">&copy; 2026 Helixia · DeepWolf Studios</p>
-    </footer>
-  </div>
+    <section id="features">
+      <div class="section-head">
+        <div class="section-eyebrow">Inside the App</div>
+        <h2>Everything that actually moves healthspan.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="icon-badge tag-indigo">◐</div>
+          <h3>Sleep, Recovery &amp; Activity Scores</h3>
+          <p>Turns raw Apple Health metrics and morning check-ins into calm, readable daily guidance with adaptive habit swaps when recovery dips.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-gold">∞</div>
+          <h3>Helixia Age &amp; PhenoAge</h3>
+          <p>Estimates biological age from wearable trends and optional bloodwork markers, highlighting your Bio Age Gap and key improvement levers.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-coral">⚗</div>
+          <h3>Bloodwork &amp; Optimal Ranges</h3>
+          <p>Compare key biomarkers against longevity-optimal reference ranges alongside standard clinical ranges — right on your phone.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-sage">⊞</div>
+          <h3>NIH Barcode &amp; Supplement Timing</h3>
+          <p>Scan supplement barcodes using the NIH DSLD database, detect absorption conflicts (like Iron + Coffee or Zinc + Copper), and auto-space your stack.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <div class="section-eyebrow">Simple Pricing</div>
+        <h2>Try Pro free for 7 days. Cancel anytime.</h2>
+        <p>Subscriptions are billed directly through Apple — no separate account required.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Free</h3>
+          <div class="price-num">$0 <small>forever</small></div>
+          <p>Start tracking your baseline with complete privacy.</p>
+          <ul class="clean-list">
+            <li>Daily Sleep, Recovery &amp; Activity scores</li>
+            <li>Up to 5 habits &amp; 3 supplements</li>
+            <li>2 smart / barcode scans</li>
+            <li>Helixia Age number &amp; conflict alerts</li>
+            <li>Manual bloodwork entry</li>
+          </ul>
+        </div>
+        <div class="card price-card">
+          <h3>Helixia Pro</h3>
+          <div class="price-num">$79.99 <small>/ year</small></div>
+          <p>Or $9.99 / month · includes 7-day free trial.</p>
+          <ul class="clean-list">
+            <li>Adaptive daily protocol coaching</li>
+            <li>Unlimited supplements, habits &amp; experiments</li>
+            <li>Automatic stack timing optimization</li>
+            <li>Helixia Age drivers, trends &amp; PhenoAge</li>
+            <li>Optimal longevity bloodwork ranges</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="card">
+        <h2>Support &amp; Quick Help</h2>
+        <p>Questions about Apple Health sync, barcode scanning, subscriptions, or your local data? We reply directly.</p>
+        <ul class="help-list">
+          <li><strong>Apple Health permissions:</strong> Open iPhone <em>Settings → Health → Data Access &amp; Devices → Helixia</em> anytime to manage access.</li>
+          <li><strong>Manage or cancel subscription:</strong> All billing is handled by Apple under iPhone <em>Settings → Apple ID → Subscriptions</em>.</li>
+          <li><strong>Export or erase data:</strong> Open Helixia → <em>Settings → Your Data</em> to export a JSON copy or permanently delete all local data.</li>
+        </ul>
+        <div class="support-links">
+          <a class="btn btn-primary" href="mailto:helixia.support@drnstudios.io">helixia.support@drnstudios.io</a>
+          <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
+          <a class="btn btn-ghost" href="./terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://odkurt.github.io/">DeepWolf Studios</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="https://www.instagram.com/helixia.app/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@helixia.app" target="_blank" rel="noopener">TikTok</a>
+        <a href="mailto:helixia.support@drnstudios.io">Support</a>
+      </div>
+      <p>Helixia is a wellness tracker, not a medical device. It does not diagnose, treat, cure, or prevent any disease. Talk to a qualified healthcare professional before changing your medication, diet, or exercise routine.</p>
+      <p>&copy; 2026 Helixia · DeepWolf Studios</p>
+    </div>
+  </footer>
 </body>
 </html>
